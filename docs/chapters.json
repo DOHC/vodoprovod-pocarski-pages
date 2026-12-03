@@ -58,5 +58,10 @@
     "id": "chapter-10",
     "title": "Эпилог. Часы, которые не следовало заводить",
     "file": "chapters/10-epilogue.md"
+  },
+  {
+    "id": "chapter-11",
+    "title": "Глава 11. Водопровод по-худаковски",
+    "file": "chapters/11-chapter.md"
   }
 ]
