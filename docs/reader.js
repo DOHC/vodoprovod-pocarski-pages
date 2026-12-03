@@ -19,6 +19,7 @@ let highlighted=null, ready=false, release=null, paragraphs=[], lastSave=0;
 function targetId(){try{return decodeURIComponent(location.hash.slice(1))}catch{return ""}}
 function jump(id,{mark=true,smooth=true}={}){
  const el=$(id);if(!el)return false;
+ if(window.CSS&&CSS.highlights)CSS.highlights.delete("reader-feedback-quote");
  if(highlighted){highlighted.classList.remove("changed");highlighted=null}
  if(mark&&el.matches("p,.scene-break")){el.classList.add("changed");highlighted=el}
  el.scrollIntoView({block:"start",behavior:smooth&&!matchMedia("(prefers-reduced-motion: reduce)").matches?"smooth":"auto"});
@@ -31,7 +32,7 @@ $("close-changes").addEventListener("click",()=>{panel(false);$("toggle-changes"
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){panel(false);$("toc-menu").open=false}});
 window.addEventListener("hashchange",()=>{if(ready)jump(targetId(),{mark:true,smooth:false})});
 function chapter(item,md){
- const section=document.createElement("section");section.className="chapter";section.id=item.id;
+ const section=document.createElement("section");section.className="chapter";section.id=item.id;section.dataset.title=item.title;
  let idx=0,pending=null;
  const blocks=md.replace(/\r\n/g,"\n").trim().split(/\n\s*\n/);
  for(const block of blocks){
@@ -93,8 +94,10 @@ async function init(){
   const position=storage.get("position");
   if(position&&$(position)){$("resume").href="#"+position;$("resume").hidden=false;$("resume").addEventListener("click",e=>{e.preventDefault();go(position,false)})}
   $("start").addEventListener("click",e=>{e.preventDefault();go(manifest[0].id,false)});
-  if(targetId())requestAnimationFrame(()=>jump(targetId(),{smooth:false}));
+  if(targetId()&&!new URLSearchParams(location.search).has("q"))requestAnimationFrame(()=>jump(targetId(),{smooth:false}));
   updateProgress();
+  $("book").dataset.revision=data.revision;
+  document.dispatchEvent(new CustomEvent("reader:ready"));
  }catch(e){console.error(e);const error=document.createElement("p");error.textContent="Не удалось загрузить книгу. Обновите страницу или откройте её позже.";if(!ready)$("book").replaceChildren(error);$("edition").textContent="Редакция недоступна";$("change-items").textContent="Не удалось загрузить список изменений."}
 }
 init();

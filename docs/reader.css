@@ -58,3 +58,34 @@ footer{text-align:center;font-size:13px;color:var(--muted);padding:32px 0 100px}
 .noscript{margin:20px}
 @media(max-width:600px){.bar{padding:10px 12px;flex-wrap:wrap;gap:8px;min-height:0}.brand{font-size:15px;width:100%}.controls{justify-content:space-between;width:100%;gap:4px}.controls button,.controls summary{font-size:12px;padding:7px 10px}#toc{left:0;right:auto}main{padding:0 22px}.intro{padding:48px 0 38px;margin-bottom:10px}.chapter{padding:35px 0 45px}#book{line-height:1.68}#change-dock{right:12px;bottom:max(12px,env(safe-area-inset-bottom))}#change-panel{width:min(365px,calc(100vw - 24px));max-height:50vh}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+
+/* Reader feedback */
+.feedback-help{max-width:530px;margin:18px auto 0;color:var(--muted);font-size:13px;line-height:1.55}
+.feedback-launch{position:fixed;left:max(18px,env(safe-area-inset-left));bottom:max(18px,env(safe-area-inset-bottom));z-index:7;border:1px solid var(--line);border-radius:99px;background:var(--surface);padding:12px 17px;font-size:14px;font-weight:650;box-shadow:0 4px 20px #0002;touch-action:manipulation}
+.feedback-launch.selected{background:var(--accent-bg);border-color:var(--accent);color:var(--accent)}
+.feedback-launch:disabled{opacity:.55;cursor:default}
+#feedback-dialog{padding:0;border:1px solid var(--line);border-radius:16px;background:var(--surface);color:var(--ink);width:min(540px,calc(100vw - 24px));max-width:calc(100vw - 24px);max-height:min(90vh,820px);max-height:min(90dvh,820px);box-shadow:0 18px 65px #0005;overflow:auto}
+#feedback-dialog::backdrop{background:#0007}
+.feedback-inner{padding:20px;display:grid;gap:10px}
+.feedback-header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.feedback-header h2{margin:0;font:650 21px/1.3 system-ui,sans-serif}
+#feedback-close{flex:none;width:36px;height:36px;border-radius:8px;border:1px solid var(--line);background:var(--bg);font-size:22px;line-height:1}
+.feedback-meta{margin:0;color:var(--muted);font-size:12px;line-height:1.5;overflow-wrap:anywhere}
+#feedback-quote{font:16px/1.55 Georgia,serif;border-left:3px solid var(--accent);background:var(--bg);margin:0;padding:12px;max-height:150px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+#feedback-dialog label{font-size:13px;font-weight:650;margin-top:3px}
+#feedback-dialog select,#feedback-dialog textarea{display:block;width:100%;font:16px/1.45 system-ui,sans-serif;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:10px;box-sizing:border-box}
+#feedback-dialog textarea{resize:vertical;min-height:80px}
+#feedback-dialog :is(select,textarea):focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.feedback-action,.feedback-actions button{display:inline-flex;align-items:center;justify-content:center;text-align:center;border:1px solid var(--line);border-radius:8px;padding:10px 12px;color:var(--ink);font:600 14px/1.4 system-ui,sans-serif;text-decoration:none;background:var(--bg);min-height:42px}
+.feedback-action.primary{background:var(--accent-bg);border-color:var(--accent);color:var(--accent)}
+.feedback-action[aria-disabled=true],.feedback-actions button:disabled{opacity:.45;cursor:default;pointer-events:none}
+.feedback-actions{display:flex;flex-wrap:wrap;gap:8px}
+.feedback-actions button{flex:1}
+#feedback-preview summary{font-size:13px;color:var(--accent)}
+#feedback-output{margin-top:8px}
+#feedback-status{margin:0;min-height:1em;font-size:13px;color:var(--accent);overflow-wrap:anywhere}
+#feedback-notice{position:fixed;z-index:8;left:50%;transform:translateX(-50%);bottom:90px;padding:12px 16px;width:max-content;max-width:calc(100vw - 28px);border:1px solid var(--line);border-radius:10px;background:var(--surface);font-size:13px;box-shadow:0 6px 25px #0002}
+#book ::selection{background:var(--mark);color:var(--ink)}
+::highlight(reader-feedback-quote){background:var(--accent-bg);color:var(--ink);text-decoration:underline}
+@media(max-width:600px){.feedback-launch{left:12px;bottom:max(12px,env(safe-area-inset-bottom));font-size:13px;padding:12px 13px}.feedback-inner{padding:16px}#feedback-quote{max-height:110px}}
+@media(max-width:365px){.feedback-launch{bottom:calc(max(12px,env(safe-area-inset-bottom)) + 54px)}}
