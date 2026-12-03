@@ -1,0 +1,52 @@
+[
+  {
+    "id": "chapter-01",
+    "title": "Глава 1",
+    "file": "chapters/01-chapter.md"
+  },
+  {
+    "id": "chapter-02",
+    "title": "Глава 2",
+    "file": "chapters/02-chapter.md"
+  },
+  {
+    "id": "chapter-03",
+    "title": "Глава 3",
+    "file": "chapters/03-chapter.md"
+  },
+  {
+    "id": "chapter-04",
+    "title": "Глава 4",
+    "file": "chapters/04-chapter.md"
+  },
+  {
+    "id": "chapter-05",
+    "title": "Глава 5",
+    "file": "chapters/05-chapter.md"
+  },
+  {
+    "id": "chapter-06",
+    "title": "Глава 6",
+    "file": "chapters/06-chapter.md"
+  },
+  {
+    "id": "chapter-07",
+    "title": "Глава 7",
+    "file": "chapters/07-chapter.md"
+  },
+  {
+    "id": "chapter-08",
+    "title": "Глава 8",
+    "file": "chapters/08-chapter.md"
+  },
+  {
+    "id": "chapter-09",
+    "title": "Глава 9",
+    "file": "chapters/09-chapter.md"
+  },
+  {
+    "id": "chapter-10",
+    "title": "Эпилог. Часы, которые не следовало заводить",
+    "file": "chapters/10-epilogue.md"
+  }
+]

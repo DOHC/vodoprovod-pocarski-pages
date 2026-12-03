@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Водопровод по-царски, или Как сжечь Москву — читательская версия книги.">
+<meta name="color-scheme" content="light dark">
+<title>Водопровод по-царски, или Как сжечь Москву</title>
+<link rel="stylesheet" href="reader.css">
+<script src="reader.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#book">К тексту книги</a>
+<header class="toolbar">
+ <div class="bar">
+  <a class="brand" href="#top">Водопровод по-царски</a>
+  <div class="controls">
+   <details id="toc-menu"><summary>Оглавление</summary><nav id="toc" aria-label="Оглавление"></nav></details>
+   <button id="smaller" type="button" aria-label="Уменьшить шрифт" title="Уменьшить шрифт">А−</button>
+   <button id="larger" type="button" aria-label="Увеличить шрифт" title="Увеличить шрифт">А+</button>
+   <button id="theme" type="button" aria-label="Переключить тему">Тёмная тема</button>
+  </div>
+ </div>
+ <div class="progress-track" role="progressbar" id="progress" aria-label="Прочитано" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="progress-fill"></div></div>
+</header>
+<main id="top">
+ <div class="intro">
+  <p class="eyebrow">ЧИТАТЕЛЬСКАЯ ВЕРСИЯ</p>
+  <h1>Водопровод по-царски,<br>или Как сжечь Москву</h1>
+  <p class="subtitle">Приключения Пашки и Костика</p>
+  <p id="edition" class="edition">Загрузка редакции…</p>
+  <a id="start" class="start" href="#chapter-01">Начать читать</a>
+  <a id="resume" class="resume" href="#book" hidden>Продолжить чтение</a>
+ </div>
+ <article id="book" aria-label="Текст книги"><p id="status" role="status">Загружаем главы…</p></article>
+ <footer><a href="#top">К началу книги ↑</a><p>Читательская версия · <span id="footer-edition"></span></p></footer>
+</main>
+<aside id="change-dock" aria-label="Последние изменения">
+ <section id="change-panel" hidden aria-labelledby="change-heading">
+  <div class="panel-top"><div><h2 id="change-heading">Что нового</h2><p id="change-date"></p></div><button id="close-changes" type="button" aria-label="Закрыть панель">×</button></div>
+  <div id="change-items"><p>Загрузка…</p></div>
+  <p class="panel-note">Нажмите на запись, чтобы перейти к фрагменту книги.</p>
+ </section>
+ <button id="toggle-changes" type="button" aria-controls="change-panel" aria-expanded="false">Что изменилось <span id="new-badge" hidden>Новое</span></button>
+</aside>
+<noscript><p class="noscript">Для удобной прокрутки к изменениям нужен JavaScript. <a href="chapters/01-chapter.md">Открыть текст первой главы</a>.</p></noscript>
+</body>
+</html>
