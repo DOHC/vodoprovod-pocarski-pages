@@ -45,6 +45,11 @@
     "file": "chapters/09-chapter.md"
   },
   {
+    "id": "chapter-10-future",
+    "title": "Глава 10. Экспресс-доставка будущего",
+    "file": "chapters/10-chapter.md"
+  },
+  {
     "id": "chapter-10",
     "title": "Эпилог. Часы, которые не следовало заводить",
     "file": "chapters/10-epilogue.md"
