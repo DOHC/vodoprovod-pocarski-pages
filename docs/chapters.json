@@ -10,6 +10,11 @@
     "file": "chapters/02-chapter.md"
   },
   {
+    "id": "interlude-marina",
+    "title": "Интерлюдия. Монета на обратную дорогу",
+    "file": "chapters/02-interlude-marina.md"
+  },
+  {
     "id": "chapter-03",
     "title": "Глава 3",
     "file": "chapters/03-chapter.md"
