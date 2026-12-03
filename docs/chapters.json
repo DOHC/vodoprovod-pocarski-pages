@@ -45,6 +45,11 @@
     "file": "chapters/08-chapter.md"
   },
   {
+    "id": "chapter-08-clockmaker",
+    "title": "Глава 8а. Механические потехи Её Величества",
+    "file": "chapters/08a-clockmaker.md"
+  },
+  {
     "id": "chapter-09",
     "title": "Глава 9",
     "file": "chapters/09-chapter.md"
