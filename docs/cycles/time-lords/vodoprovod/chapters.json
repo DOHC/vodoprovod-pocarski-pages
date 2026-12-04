@@ -61,13 +61,18 @@
     "file": "cycles/time-lords/vodoprovod/chapters/08a-clockmaker.md"
   },
   {
+    "id": "chapter-1812",
+    "title": "Глава 11. Как сжечь Москву",
+    "file": "cycles/time-lords/vodoprovod/chapters/11-kutuzov.md"
+  },
+  {
     "id": "chapter-09",
-    "title": "Глава 11",
+    "title": "Глава 12",
     "file": "cycles/time-lords/vodoprovod/chapters/09-chapter.md"
   },
   {
     "id": "chapter-10-future",
-    "title": "Глава 12. Экспресс-доставка будущего",
+    "title": "Глава 13. Экспресс-доставка будущего",
     "file": "cycles/time-lords/vodoprovod/chapters/10-chapter.md"
   },
   {
@@ -77,7 +82,7 @@
   },
   {
     "id": "chapter-11",
-    "title": "Глава 13. Водопровод по-худаковски",
+    "title": "Глава 14. Водопровод по-худаковски",
     "file": "cycles/time-lords/vodoprovod/chapters/11-chapter.md"
   }
 ]
