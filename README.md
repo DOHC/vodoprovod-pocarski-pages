@@ -1,15 +1,14 @@
-# Водопровод по-царски, или Как сжечь Москву
+# Литературные циклы ПеАС
 
-Публичная читательская версия книги: тринадцать глав, интерлюдия и эпилог.
+[Читать книги и библиотеку персонажей](https://dohc.github.io/vodoprovod-pocarski-pages/)
 
-[Читать книгу](https://dohc.github.io/vodoprovod-pocarski-pages/)
+## Каталог
 
-[Перейти к сцене с шаманом](https://dohc.github.io/vodoprovod-pocarski-pages/#chapter-09-shaman-dialogue)
+- [Повелители времени — Водопровод по-царски, или Как сжечь Москву](https://dohc.github.io/vodoprovod-pocarski-pages/?book=vodoprovod)
+- [Повелитель мух — том 1](https://dohc.github.io/vodoprovod-pocarski-pages/?book=flies-1)
+- [Повелитель мух — Олимпийские игры на выживание, том 2](https://dohc.github.io/vodoprovod-pocarski-pages/?book=flies-2)
+- [Библиотека персонажей](https://dohc.github.io/vodoprovod-pocarski-pages/?view=characters)
 
-Сайт публикуется через GitHub Pages из ветки `main`, папка `/docs`. Здесь размещаются только материалы читательской редакции.
+Тексты организованы по циклам в `docs/cycles/`. Каталог книг — `docs/catalog.json`, карточки персонажей — `docs/characters.json`, журнал редакций — `docs/changes.json`.
 
-## Отзывы тестировщиков
-
-Выделите текст книги, нажмите «Замечание» и напишите комментарий. Отправьте его через GitHub (с подтверждением публикации) или скопируйте и поделитесь лично. Цитата, глава, редакция и ссылка сохраняются вместе с замечанием.
-
-[Список публичных отзывов](https://github.com/DOHC/vodoprovod-pocarski-pages/issues)
+Отзывы по тексту можно отправлять из читалки, отзывы о персонажах — из карточек. Все замечания собираются в [Issues](https://github.com/DOHC/vodoprovod-pocarski-pages/issues). Для отправки требуется аккаунт GitHub и подтверждение. Замечания публичны.

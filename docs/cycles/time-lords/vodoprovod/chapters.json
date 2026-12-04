@@ -2,77 +2,82 @@
   {
     "id": "chapter-01",
     "title": "Глава 1",
-    "file": "chapters/01-chapter.md"
+    "file": "cycles/time-lords/vodoprovod/chapters/01-chapter.md"
   },
   {
     "id": "chapter-02",
     "title": "Глава 2",
-    "file": "chapters/02-chapter.md"
+    "file": "cycles/time-lords/vodoprovod/chapters/02-chapter.md"
   },
   {
     "id": "interlude-marina",
     "title": "Интерлюдия. Монета на обратную дорогу",
-    "file": "chapters/02-interlude-marina.md"
+    "file": "cycles/time-lords/vodoprovod/chapters/02-interlude-marina.md"
   },
   {
     "id": "chapter-03",
     "title": "Глава 3",
-    "file": "chapters/03-chapter.md"
+    "file": "cycles/time-lords/vodoprovod/chapters/03-chapter.md"
   },
   {
     "id": "chapter-04",
     "title": "Глава 4",
-    "file": "chapters/04-chapter.md"
+    "file": "cycles/time-lords/vodoprovod/chapters/04-chapter.md"
   },
   {
     "id": "chapter-05",
     "title": "Глава 5",
-    "file": "chapters/05-chapter.md"
+    "file": "cycles/time-lords/vodoprovod/chapters/05-chapter.md"
   },
   {
     "id": "chapter-06",
     "title": "Глава 6",
-    "file": "chapters/06-chapter.md"
+    "file": "cycles/time-lords/vodoprovod/chapters/06-chapter.md"
   },
   {
     "id": "chapter-07",
     "title": "Глава 7",
-    "file": "chapters/07-chapter.md"
+    "file": "cycles/time-lords/vodoprovod/chapters/07-chapter.md"
   },
   {
     "id": "chapter-08",
     "title": "Глава 8",
-    "file": "chapters/08-chapter.md"
+    "file": "cycles/time-lords/vodoprovod/chapters/08-chapter.md"
   },
   {
     "id": "chapter-08-1996",
     "title": "Глава 8а. Коробка из-под ксерокса",
-    "file": "chapters/08a-1996.md",
-    "anchorPrefix": "chapter-08"
+    "file": "cycles/time-lords/vodoprovod/chapters/08a-1996.md",
+    "anchorPrefix": "chapter-08",
+    "legacyTargets": [
+      "chapter-08-return-1996",
+      "chapter-08-yeltsin-injury-aftermath",
+      "chapter-08-yeltsin-resignation-callback"
+    ]
   },
   {
     "id": "chapter-08-clockmaker",
     "title": "Глава 8б. Механические потехи Её Величества",
-    "file": "chapters/08a-clockmaker.md"
+    "file": "cycles/time-lords/vodoprovod/chapters/08a-clockmaker.md"
   },
   {
     "id": "chapter-09",
     "title": "Глава 9",
-    "file": "chapters/09-chapter.md"
+    "file": "cycles/time-lords/vodoprovod/chapters/09-chapter.md"
   },
   {
     "id": "chapter-10-future",
     "title": "Глава 10. Экспресс-доставка будущего",
-    "file": "chapters/10-chapter.md"
+    "file": "cycles/time-lords/vodoprovod/chapters/10-chapter.md"
   },
   {
     "id": "chapter-10",
     "title": "Эпилог. Часы, которые не следовало заводить",
-    "file": "chapters/10-epilogue.md"
+    "file": "cycles/time-lords/vodoprovod/chapters/10-epilogue.md"
   },
   {
     "id": "chapter-11",
     "title": "Глава 11. Водопровод по-худаковски",
-    "file": "chapters/11-chapter.md"
+    "file": "cycles/time-lords/vodoprovod/chapters/11-chapter.md"
   }
 ]

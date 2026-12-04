@@ -14,7 +14,7 @@
  function sectionOf(p){return p&&p.closest(".chapter")}
  function shorten(s,n){return Array.from(s).slice(0,n).join("")}
  function linkFor(chapter,paragraph,needle,root){
-   return root+"?ch="+encodeURIComponent(chapter)+"&q="+encodeURIComponent(shorten(needle.trim(),120))+"#"+encodeURIComponent(paragraph);
+   return root+"?book="+encodeURIComponent(book.dataset.bookId||"vodoprovod")+"&ch="+encodeURIComponent(chapter)+"&q="+encodeURIComponent(shorten(needle.trim(),120))+"#"+encodeURIComponent(paragraph);
  }
  function uniqueMatch(items,originalId,needle){
    const matches=items.filter(p=>p.textContent.includes(needle));
@@ -26,6 +26,8 @@
    const escapedQuote=data.quote.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
    return [
      "**Тип:** "+category,
+     "**Цикл:** "+data.cycleTitle,
+     "**Книга:** "+data.bookTitle,
      "**Глава:** "+data.title,
      "**Редакция:** "+data.revision,
      "**Метка:** "+data.id,
@@ -46,7 +48,7 @@
  function details(p,quote,needle,selected){
    const section=sectionOf(p);
    if(!section)return null;
-   return {id:p.id,chapter:section.id,title:section.dataset.title||section.querySelector("h2")?.textContent||"Глава",quote,selected,revision:book.dataset.revision||"неизвестна",link:linkFor(section.id,p.id,needle,location.origin+location.pathname)};
+   return {id:p.id,chapter:section.id,bookTitle:book.dataset.bookTitle||"Книга",cycleTitle:book.dataset.cycleTitle||"",title:section.dataset.title||section.querySelector("h2")?.textContent||"Глава",quote,selected,revision:book.dataset.revision||"неизвестна",link:linkFor(section.id,p.id,needle,location.origin+location.pathname)};
  }
  function snapshot(){
    const selection=window.getSelection();
@@ -93,7 +95,7 @@
    copy.disabled=!enabled;share.disabled=!enabled;
    submit.setAttribute("aria-disabled",String(!enabled));
    if(!current){submit.removeAttribute("href");output.value="";return}
-   const title="[Отзыв] "+current.title+" — "+kind.value;
+   const title="[Отзыв] "+current.bookTitle+" · "+current.title+" — "+kind.value;
    const body=makeBody(current,kind.value,remarks);
    output.value=body;
    if(!enabled){submit.removeAttribute("href");return}
@@ -114,7 +116,7 @@
      comment.value="";kind.selectedIndex=0;
    }
    current=selected;
-   byId("feedback-chapter").textContent=selected.title+" · редакция "+selected.revision;
+   byId("feedback-chapter").textContent=selected.bookTitle+" · "+selected.title+" · редакция "+selected.revision;
    byId("feedback-mode").textContent=selected.selected?"Выделенный фрагмент":"Абзац на экране (можно закрыть форму и выделить точный фрагмент)";
    byId("feedback-quote").textContent=selected.quote;
    byId("feedback-status").textContent="";

@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "title": "Литературные циклы",
+  "defaultBook": "vodoprovod",
+  "cycles": [
+    {
+      "id": "time-lords",
+      "title": "Повелители времени",
+      "books": [
+        {
+          "id": "vodoprovod",
+          "title": "Водопровод по-царски, или Как сжечь Москву",
+          "shortTitle": "Водопровод по-царски",
+          "subtitle": "Приключения Пашки и Костика",
+          "manifest": "cycles/time-lords/vodoprovod/chapters.json"
+        }
+      ]
+    },
+    {
+      "id": "lord-of-flies",
+      "title": "Повелитель мух",
+      "books": [
+        {
+          "id": "flies-1",
+          "title": "Повелитель мух",
+          "shortTitle": "Повелитель мух · том 1",
+          "subtitle": "Том 1 · ПеАС",
+          "manifest": "cycles/lord-of-flies/volume-1/chapters.json",
+          "source": "https://author.today/work/679897"
+        },
+        {
+          "id": "flies-2",
+          "title": "Повелитель мух — Олимпийские игры на выживание",
+          "shortTitle": "Олимпийские игры на выживание",
+          "subtitle": "Том 2 · В работе",
+          "manifest": "cycles/lord-of-flies/volume-2/chapters.json"
+        }
+      ]
+    }
+  ],
+  "characters": "characters.json"
+}

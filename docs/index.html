@@ -3,18 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Водопровод по-царски, или Как сжечь Москву — читательская версия книги.">
+<meta name="description" content="Читательская библиотека литературных циклов ПеАС.">
 <meta name="color-scheme" content="light dark">
-<title>Водопровод по-царски, или Как сжечь Москву</title>
-<link rel="stylesheet" href="reader.css?v=11">
-<script src="reader.js?v=14" defer></script>
-<script src="feedback.js?v=14" defer></script>
+<title>Литературные циклы · Читательская библиотека</title>
+<link rel="stylesheet" href="reader.css?v=15">
+<script src="reader.js?v=15" defer></script>
+<script src="feedback.js?v=15" defer></script>
 </head>
 <body>
 <a class="skip" href="#book">К тексту книги</a>
 <header class="toolbar">
  <div class="bar">
-  <a class="brand" href="#top">Водопровод по-царски</a>
+  <div class="reader-location">
+   <a class="brand" id="current-book" href="#top">Загрузка библиотеки…</a>
+   <span id="current-chapter" class="current-chapter" aria-live="polite"></span>
+  </div>
   <div class="controls">
    <details id="toc-menu"><summary>Оглавление</summary><nav id="toc" aria-label="Оглавление"></nav></details>
    <button id="smaller" type="button" aria-label="Уменьшить шрифт" title="Уменьшить шрифт">А−</button>
@@ -22,20 +25,41 @@
    <button id="theme" type="button" aria-label="Переключить тему">Тёмная тема</button>
   </div>
  </div>
+ <div class="library-switch">
+  <label for="cycle-select">Цикл <select id="cycle-select" disabled aria-label="Цикл"></select></label>
+  <label for="book-select">Книга <select id="book-select" disabled aria-label="Книга"></select></label>
+  <a id="characters-link" class="library-nav" href="?view=characters">Персонажи</a>
+ </div>
  <div class="progress-track" role="progressbar" id="progress" aria-label="Прочитано" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="progress-fill"></div></div>
 </header>
 <main id="top">
  <div class="intro">
-  <p class="eyebrow">ЧИТАТЕЛЬСКАЯ ВЕРСИЯ</p>
-  <h1>Водопровод по-царски,<br>или Как сжечь Москву</h1>
-  <p class="subtitle">Приключения Пашки и Костика</p>
+  <p class="eyebrow" id="cycle-title">ЧИТАТЕЛЬСКАЯ ВЕРСИЯ</p>
+  <h1 id="book-title">Загрузка книги…</h1>
+  <p class="subtitle" id="book-subtitle"></p>
   <p id="edition" class="edition">Загрузка редакции…</p>
-  <a id="start" class="start" href="#chapter-01">Начать читать</a>
+  <a id="start" class="start" href="#book">Начать читать</a>
   <a id="resume" class="resume" href="#book" hidden>Продолжить чтение</a>
   <p id="feedback-help" class="feedback-help">Нашли опечатку, несостыковку или придумали шутку? Выделите текст и нажмите «Замечание». На телефоне удерживайте слово и растяните выделение.</p>
  </div>
  <article id="book" aria-label="Текст книги"><p id="status" role="status">Загружаем главы…</p></article>
- <footer><a href="#top">К началу книги ↑</a><p>Читательская версия · <span id="footer-edition"></span></p></footer>
+ <section id="character-library" hidden aria-labelledby="library-title">
+  <div class="library-intro">
+   <a id="back-to-book" href="#top">← Вернуться к книге</a>
+   <p class="eyebrow">ОБЩАЯ ВСЕЛЕННАЯ</p>
+   <h1 id="library-title">Библиотека персонажей</h1>
+   <p id="library-description" class="subtitle"></p>
+   <div class="library-tools">
+    <label for="character-search">Поиск по имени, прозвищу или описанию<input id="character-search" type="search" placeholder="Например, Вика или Айболит"></label>
+    <label for="character-cycle">Цикл<select id="character-cycle"></select></label>
+    <label class="shared-check"><input id="shared-only" type="checkbox"> Только пересекающиеся персонажи</label>
+   </div>
+   <div class="library-summary"><span id="character-count" aria-live="polite"></span><a id="add-character" class="library-nav" target="_blank" rel="noopener noreferrer">＋ Предложить нового персонажа</a></div>
+   <p class="feedback-meta">Карточки содержат спойлеры. Предложения открывают публичную Issue в GitHub; для отправки нужен аккаунт и подтверждение.</p>
+  </div>
+  <div id="character-cards"></div>
+ </section>
+ <footer id="reader-footer"><a href="#top">К началу книги ↑</a><p>Читательская версия · <span id="footer-edition"></span></p></footer>
 </main>
 <aside id="change-dock" aria-label="Последние изменения">
  <section id="change-panel" hidden aria-labelledby="change-heading">
@@ -60,7 +84,7 @@
   </select>
   <label for="feedback-comment">Комментарий</label>
   <textarea id="feedback-comment" rows="4" maxlength="4000" placeholder="Что стоит изменить или добавить?"></textarea>
-  <p class="feedback-meta">К отзыву автоматически приложатся цитата, глава, редакция и ссылка. Сайт не отправляет ничего без вашего действия.</p>
+  <p class="feedback-meta">К отзыву автоматически приложатся цикл, книга, цитата, глава, редакция и ссылка. Сайт не отправляет ничего без вашего действия.</p>
   <a id="feedback-submit" class="feedback-action primary" target="_blank" rel="noopener noreferrer" aria-disabled="true">Открыть отзыв в GitHub ↗</a>
   <p id="feedback-github-note" class="feedback-meta">Потребуется аккаунт GitHub. После проверки нажмите Create / Submit new issue. Отзыв будет публичным.</p>
   <div class="feedback-actions">
@@ -72,6 +96,6 @@
  </div>
 </dialog>
 <div id="feedback-notice" role="status" aria-live="polite" hidden></div>
-<noscript><p class="noscript">Для удобной прокрутки к изменениям нужен JavaScript. <a href="chapters/01-chapter.md">Открыть текст первой главы</a>.</p></noscript>
+<noscript><p class="noscript">Для удобной прокрутки к изменениям нужен JavaScript. <a href="cycles/time-lords/vodoprovod/chapters/01-chapter.md">Открыть текст первой главы</a>.</p></noscript>
 </body>
 </html>
