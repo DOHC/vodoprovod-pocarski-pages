@@ -41,7 +41,7 @@ function chapter(item,md){
   if(anchor){pending=anchor[1];continue}
   if(/^#\s+/.test(t)){const h=document.createElement("h2");h.textContent=t.replace(/^#\s+/,"");section.append(h);continue}
   const el=document.createElement("p");idx++;
-  el.id=item.id+"-"+(pending||"p"+String(idx).padStart(3,"0"));pending=null;
+  el.id=(pending?(item.anchorPrefix||item.id):item.id)+"-"+(pending||"p"+String(idx).padStart(3,"0"));pending=null;
   if(/^\*\s*\*\s*\*$/.test(t)){el.className="scene-break";el.textContent="✦ ✦ ✦";el.setAttribute("aria-label","Новая сцена")}
   else if(/^\*[^*]+\*$/.test(t)){el.className="date";el.textContent=t.slice(1,-1)}
   else{el.textContent=t.replace(/\n/g," ")}

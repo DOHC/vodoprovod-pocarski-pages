@@ -165,7 +165,11 @@
    const section=byId(ch);if(!section||!section.matches("#book .chapter"))return;
    let original="";try{original=decodeURIComponent(location.hash.slice(1))}catch{}
    const candidates=Array.from(section.querySelectorAll("p:not(.scene-break)"));
-   const p=uniqueMatch(candidates,original,needle);
+   let p=uniqueMatch(candidates,original,needle);
+   if(!p&&ch==="chapter-08"){
+     const moved=byId("chapter-08-1996");
+     if(moved)p=uniqueMatch(Array.from(moved.querySelectorAll("p:not(.scene-break)")),original,needle);
+   }
    if(!p){
      window.jump?.(ch,{mark:false,smooth:false});
      info("Цитата могла измениться после редактуры или встретиться несколько раз. Открыта исходная глава.");

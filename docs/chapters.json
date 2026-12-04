@@ -45,8 +45,14 @@
     "file": "chapters/08-chapter.md"
   },
   {
+    "id": "chapter-08-1996",
+    "title": "Глава 8а. Коробка из-под ксерокса",
+    "file": "chapters/08a-1996.md",
+    "anchorPrefix": "chapter-08"
+  },
+  {
     "id": "chapter-08-clockmaker",
-    "title": "Глава 8а. Механические потехи Её Величества",
+    "title": "Глава 8б. Механические потехи Её Величества",
     "file": "chapters/08a-clockmaker.md"
   },
   {
