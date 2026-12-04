@@ -46,7 +46,7 @@
   },
   {
     "id": "chapter-08-1996",
-    "title": "Глава 8а. Коробка из-под ксерокса",
+    "title": "Глава 9. Коробка из-под ксерокса",
     "file": "cycles/time-lords/vodoprovod/chapters/08a-1996.md",
     "anchorPrefix": "chapter-08",
     "legacyTargets": [
@@ -57,17 +57,17 @@
   },
   {
     "id": "chapter-08-clockmaker",
-    "title": "Глава 8б. Механические потехи Её Величества",
+    "title": "Глава 10. Механические потехи Её Величества",
     "file": "cycles/time-lords/vodoprovod/chapters/08a-clockmaker.md"
   },
   {
     "id": "chapter-09",
-    "title": "Глава 9",
+    "title": "Глава 11",
     "file": "cycles/time-lords/vodoprovod/chapters/09-chapter.md"
   },
   {
     "id": "chapter-10-future",
-    "title": "Глава 10. Экспресс-доставка будущего",
+    "title": "Глава 12. Экспресс-доставка будущего",
     "file": "cycles/time-lords/vodoprovod/chapters/10-chapter.md"
   },
   {
@@ -77,7 +77,7 @@
   },
   {
     "id": "chapter-11",
-    "title": "Глава 11. Водопровод по-худаковски",
+    "title": "Глава 13. Водопровод по-худаковски",
     "file": "cycles/time-lords/vodoprovod/chapters/11-chapter.md"
   }
 ]
