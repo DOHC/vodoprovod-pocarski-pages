@@ -6,9 +6,9 @@
 <meta name="description" content="Читательская библиотека литературных циклов ПеАС.">
 <meta name="color-scheme" content="light dark">
 <title>Литературные циклы · Читательская библиотека</title>
-<link rel="stylesheet" href="reader.css?v=15">
-<script src="reader.js?v=15" defer></script>
-<script src="feedback.js?v=15" defer></script>
+<link rel="stylesheet" href="reader.css?v=16">
+<script src="reader.js?v=16" defer></script>
+<script src="feedback.js?v=16" defer></script>
 </head>
 <body>
 <a class="skip" href="#book">К тексту книги</a>
@@ -29,6 +29,7 @@
   <label for="cycle-select">Цикл <select id="cycle-select" disabled aria-label="Цикл"></select></label>
   <label for="book-select">Книга <select id="book-select" disabled aria-label="Книга"></select></label>
   <a id="characters-link" class="library-nav" href="?view=characters">Персонажи</a>
+  <button id="download-fb2" class="library-nav" type="button" title="Скачать выбранную книгу в формате FB2" disabled>FB2 ↓</button>
  </div>
  <div class="progress-track" role="progressbar" id="progress" aria-label="Прочитано" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="progress-fill"></div></div>
 </header>
