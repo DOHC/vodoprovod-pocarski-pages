@@ -16,7 +16,7 @@ resize();window.addEventListener("resize",resize);
 if("ResizeObserver" in window)new ResizeObserver(resize).observe(document.querySelector(".toolbar"));
 const get=async(path,type="json")=>{const r=await fetch(path,{cache:"no-cache"});if(!r.ok)throw Error(path+": "+r.status);return type==="text"?r.text():r.json()};
 let highlighted=null, ready=false, release=null, paragraphs=[], lastSave=0;
-let catalog=null, books=[], activeBook=null, manifests=new Map(), activeView="book", characterData=null;
+let catalog=null, books=[], activeBook=null, manifests=new Map(), activeView="book", characterData=null, loadedChapterTexts=[];
 function urlFor(bookId=activeBook?.id, id="", view="book"){
  const url=new URL(location.pathname,location.origin);
  if(bookId)url.searchParams.set("book",bookId);
@@ -53,6 +53,7 @@ function navigateTarget(id,mark=true){
 }
 function selectOption(value,label){const o=document.createElement("option");o.value=value;o.textContent=label;return o}
 function setupHeader(){
+ $("download-fb2").hidden=false;
  $("cycle-select").replaceChildren(...catalog.cycles.map(c=>selectOption(c.id,c.title)));
  $("cycle-select").value=activeBook.cycle.id;
  $("book-select").replaceChildren(...activeBook.cycle.books.map(b=>selectOption(b.id,b.title)));
@@ -74,6 +75,7 @@ function setupHeader(){
  resize();
 }
 function setupCharacterLibrary(data){
+ $("download-fb2").hidden=true;
  characterData=data;const list=data.characters||[];
  document.querySelector(".intro").hidden=true;$("book").hidden=true;$("reader-footer").hidden=true;
  $("feedback-button").hidden=true;$("toc-menu").hidden=true;$("smaller").hidden=true;$("larger").hidden=true;
@@ -146,6 +148,39 @@ window.addEventListener("hashchange",()=>{
  if((owner&&owner.id!==activeBook.id)||(isCharacter(id)&&activeView!=="characters")||(!isCharacter(id)&&activeView==="characters"&&owner)){location.replace(linkTo(id));return}
  jump(id,{mark:true,smooth:false})
 });
+
+function xmlEscape(value){
+ return String(value??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&apos;");
+}
+function downloadFb2(){
+ if(!activeBook||!loadedChapterTexts.length)return;
+ const manifest=manifests.get(activeBook.id)||[];
+ const sections=manifest.map((item,i)=>{
+  const blocks=(loadedChapterTexts[i]||"").replace(/\r\n/g,"\n").trim().split(/\n\s*\n/);
+  let title=item.title||"Глава",body=[];
+  for(const raw of blocks){
+   const t=raw.trim();if(!t)continue;
+   if(/^<!--\s*anchor:/.test(t))continue;
+   if(/^#\s+/.test(t)){title=t.replace(/^#\s+/,"");continue}
+   if(/^\*\s*\*\s*\*$/.test(t)){body.push("<empty-line/>");continue}
+   if(/^\*[^*]+\*$/.test(t)){body.push("<p><emphasis>"+xmlEscape(t.slice(1,-1))+"</emphasis></p>");continue}
+   body.push("<p>"+xmlEscape(t.replace(/\n/g," "))+"</p>");
+  }
+  return "<section><title><p>"+xmlEscape(title)+"</p></title>"+body.join("")+"</section>";
+ }).join("\n");
+ const title=xmlEscape(activeBook.title);
+ const xml='<?xml version="1.0" encoding="UTF-8"?>\n'+
+ '<FictionBook xmlns="http://www.gribuser.ru/xml/fictionbook/2.0" xmlns:l="http://www.w3.org/1999/xlink">\n'+
+ '<description><title-info><genre>other</genre><author><nickname>ПеАС</nickname></author><book-title>'+title+'</book-title><lang>ru</lang></title-info>'+
+ '<document-info><author><nickname>Читательская библиотека</nickname></author><program-used>Читательская библиотека ПеАС</program-used><date value="2026-12-05">5 декабря 2026</date><id>'+xmlEscape(activeBook.id)+'</id><version>1.0</version></document-info></description>\n'+
+ '<body><title><p>'+title+'</p></title>'+sections+'</body>\n</FictionBook>';
+ const blob=new Blob([xml],{type:"application/x-fictionbook+xml;charset=utf-8"});
+ const url=URL.createObjectURL(blob),a=document.createElement("a");
+ const filename=(activeBook.shortTitle||activeBook.title).replace(/[\\/:*?"<>|]+/g," ").trim().replace(/\s+/g,"-")+".fb2";
+ a.href=url;a.download=filename;document.body.append(a);a.click();a.remove();URL.revokeObjectURL(url);
+}
+$("download-fb2").addEventListener("click",downloadFb2);
+
 function chapter(item,md){
  const section=document.createElement("section");section.className="chapter";section.id=item.id;section.dataset.title=item.title;
  let idx=0,pending=null;
@@ -220,7 +255,7 @@ async function init(){
   }
   storage.set("active-book",activeBook.id);storage.set("cycle-book:"+activeBook.cycle.id,activeBook.id);
   const manifest=manifests.get(activeBook.id);
-  const texts=await Promise.all(manifest.map(item=>get(item.file,"text")));
+  const texts=await Promise.all(manifest.map(item=>get(item.file,"text")));\n  loadedChapterTexts=texts; $("download-fb2").disabled=false;
   const frag=document.createDocumentFragment(),nav=document.createDocumentFragment();
   manifest.forEach((item,i)=>{frag.append(chapter(item,texts[i]));const a=document.createElement("a");a.href=urlFor(activeBook.id,item.id);a.textContent=item.title;a.addEventListener("click",e=>{e.preventDefault();go(item.id,false)});nav.append(a)});
   $("book").replaceChildren(frag);$("toc").replaceChildren(nav);ready=true;
