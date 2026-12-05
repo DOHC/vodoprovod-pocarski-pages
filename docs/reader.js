@@ -255,7 +255,8 @@ async function init(){
   }
   storage.set("active-book",activeBook.id);storage.set("cycle-book:"+activeBook.cycle.id,activeBook.id);
   const manifest=manifests.get(activeBook.id);
-  const texts=await Promise.all(manifest.map(item=>get(item.file,"text")));\n  loadedChapterTexts=texts; $("download-fb2").disabled=false;
+  const texts=await Promise.all(manifest.map(item=>get(item.file,"text")));
+  loadedChapterTexts=texts; $("download-fb2").disabled=false;
   const frag=document.createDocumentFragment(),nav=document.createDocumentFragment();
   manifest.forEach((item,i)=>{frag.append(chapter(item,texts[i]));const a=document.createElement("a");a.href=urlFor(activeBook.id,item.id);a.textContent=item.title;a.addEventListener("click",e=>{e.preventDefault();go(item.id,false)});nav.append(a)});
   $("book").replaceChildren(frag);$("toc").replaceChildren(nav);ready=true;
