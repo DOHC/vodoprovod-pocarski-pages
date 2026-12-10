@@ -140,6 +140,7 @@
  submit.addEventListener("click",e=>{
    if(submit.getAttribute("aria-disabled")==="true"){e.preventDefault();return}
    byId("feedback-status").textContent="Открывается форма GitHub. Отзыв появится в списке только после подтверждения на GitHub.";
+   closeFeedback();
  });
  copy.addEventListener("click",async()=>{
    if(copy.disabled)return;
