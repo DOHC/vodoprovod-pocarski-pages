@@ -36,6 +36,19 @@
           "manifest": "cycles/lord-of-flies/volume-2/chapters.json"
         }
       ]
+    },
+    {
+      "id": "stories",
+      "title": "Рассказы",
+      "books": [
+        {
+          "id": "nonreaders-sketches",
+          "title": "Зарисовки о Нечитателях",
+          "shortTitle": "Зарисовки о Нечитателях",
+          "subtitle": "Сатирические миниатюры",
+          "manifest": "cycles/stories/nonreaders-sketches/chapters.json"
+        }
+      ]
     }
   ],
   "characters": "characters.json"
